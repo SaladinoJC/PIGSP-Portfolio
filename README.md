@@ -1,6 +1,6 @@
-# PIGSP ? Atlantis Project Management Platform
+# PIGSP — Atlantis Project Management Platform
 
-PIGSP (Plataforma Integral de Gesti?n y Seguimiento de Proyectos) supports the lifecycle of entrepreneurial projects at Atlantis: applications, evaluation, pre-incubation, incubation, and graduation.
+PIGSP (Plataforma Integral de Gestión y Seguimiento de Proyectos) supports the lifecycle of entrepreneurial projects at Atlantis: applications, evaluation, pre-incubation, incubation, and graduation.
 
 **My role:** Current developer and contributor, working on an existing platform originally developed by Bautista Sobenko. I develop features, maintain workflows, investigate bugs, and support release validation in coordination with the server administrator.
 
@@ -40,6 +40,22 @@ I have worked on role switching, assignment-based access, document authorization
 
 I prepare and validate application changes and coordinate deployment with the server administrator. My work includes reproducing failures locally, checking HTTP responses, and documenting findings and validation limits. For permission-related incidents, validation must include a fresh web request under the application's runtime access conditions, in addition to successful console commands.
 
+## Historical import walkthrough
+
+```mermaid
+flowchart TD
+    A[Reviewed historical source] --> B[Dry-run preview]
+    B --> C{Identity or structure conflicts?}
+    C -->|Yes| D[Stop and review conflicts]
+    C -->|No| E[Authorized staff apply the load]
+    E --> F[Database transaction]
+    F --> G{All operations succeed?}
+    G -->|No| H[Rollback]
+    G -->|Yes| I[Commit records and audit trail]
+```
+
+The diagrams describe the application's lifecycle and an import workflow I implemented. They are technical illustrations, not application screenshots. No private interface captures or project records are published here.
+
 ## Engineering approach
 
 - Livewire Volt pages handle interaction; services contain business rules and repositories handle database access.
@@ -57,4 +73,4 @@ Two recurring lessons are to make data changes safe to retry and to verify appli
 
 This case study describes my contributions to an existing team project; it does not claim original authorship of the whole platform. It includes no application source code, production records, internal logs, or credentials.
 
-[Juan Cruz Saladino ? GitHub](https://github.com/SaladinoJC) ? [LinkedIn](https://www.linkedin.com/in/saladinojc/)
+[Juan Cruz Saladino — GitHub](https://github.com/SaladinoJC) · [LinkedIn](https://www.linkedin.com/in/saladinojc/)
